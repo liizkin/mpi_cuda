@@ -1,0 +1,2 @@
+ARCH=sm_60
+HOST_COMP=mpicc

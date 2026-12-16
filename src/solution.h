@@ -2,6 +2,7 @@
 #include "initial_steps.h"
 #include "spatial_operator.h"
 #include "halo_exchange.h"
+#include <kernel.cuh>
 #include <iostream>
 #include <cstdio>
 #include <cmath>
