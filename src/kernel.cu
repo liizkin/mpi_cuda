@@ -19,12 +19,12 @@ __device__ int index_device(int i, int j, int k,
 
 __device__ double analytical_solution_device(double x, double y, double z, double t,
                                              double Lx, double Ly, double Lz) {
-    const double pi = std::acos(-1.0);
-    double at = pi * std::sqrt(4.0 / (Lx * Lx) + 16.0 / (Ly * Ly) + 36.0 / (Lz * Lz));
-    return std::sin(2.0 * pi * x / Lx) * 
-           std::sin(4.0 * pi * y / Ly) * 
-           std::sin(6.0 * pi * z / Lz) * 
-           std::cos(at * t);
+    const double pi = acos(-1.0);
+    double at = pi * sqrt(4.0 / (Lx * Lx) + 16.0 / (Ly * Ly) + 36.0 / (Lz * Lz));
+    return sin(2.0 * pi * x / Lx) * 
+           sin(4.0 * pi * y / Ly) * 
+           sin(6.0 * pi * z / Lz) * 
+           cos(at * t);
 }
 
 __device__ double spatial_operator_kernel(const double* curr_equa,
