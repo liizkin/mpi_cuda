@@ -1,2 +1,41 @@
-ARCH=sm_60
-HOST_COMP=mpicc
+ARCH = sm_60
+HOST_COMP = mpicc
+
+NVCC = nvcc
+MPICXX = mpicxx
+
+NVCCFLAGS = -arch=$(ARCH) -ccbin=$(HOST_COMP) -O2
+CXXFLAGS = -O2 -std=c++17
+LDFLAGS = -lcudart
+TARGET = mpi_cuda
+
+CPP_SOURCES = main.cpp \
+              halo_exchange.cpp \
+              initial_steps.cpp \
+              spatial_operator.cpp \
+              error.cpp
+
+CU_SOURCES = kernel.cu \
+             solution.cu
+CPP_OBJECTS = $(CPP_SOURCES:.cpp=.o)
+CU_OBJECTS = $(CU_SOURCES:.cu=.o)
+OBJECTS = $(CPP_OBJECTS) $(CU_OBJECTS)
+
+all: $(TARGET)
+
+%.o: %.cpp
+	$(MPICXX) $(CXXFLAGS) -c $< -o $@
+
+%.o: %.cu
+	$(NVCC) $(NVCCFLAGS) -c $< -o $@
+
+$(TARGET): $(OBJECTS)
+	$(MPICXX) $(OBJECTS) -o $@ $(LDFLAGS)
+
+run: $(TARGET)
+	mpirun -np 4 ./$(TARGET)
+
+clean:
+	rm -f $(OBJECTS) $(TARGET)
+
+.PHONY: all run clean
